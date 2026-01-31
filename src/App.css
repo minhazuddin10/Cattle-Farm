@@ -1,0 +1,11 @@
+* {
+  box-sizing: border-box;
+}
+
+main {
+  padding-top: 0;
+}
+
+html {
+  scroll-behavior: smooth;
+}

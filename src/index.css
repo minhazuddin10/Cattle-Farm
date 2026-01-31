@@ -1,0 +1,88 @@
+:root {
+  /* কালার প্যালেট – উষ্ণ ফার্ম থিম */
+  --color-primary: #1e5c4a;
+  --color-primary-light: #2d7a64;
+  --color-primary-dark: #164536;
+  --color-accent: #c9a227;
+  --color-accent-light: #e8c547;
+  --color-accent-soft: rgba(201, 162, 39, 0.15);
+  --color-bg-cream: #faf8f3;
+  --color-bg-warm: #f2ede5;
+  --color-bg-white: #fdfbf7;
+  --color-text: #1e3a32;
+  --color-text-muted: #5a6b5e;
+  --color-border: #e5dfd5;
+  --color-contact-bg: #1e3a32;
+  --color-footer-bg: #152a24;
+
+  font-family: 'Noto Sans Bengali', system-ui, sans-serif;
+  line-height: 1.6;
+  font-weight: 400;
+  color: var(--color-text);
+  background-color: var(--color-bg-white);
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  min-width: 320px;
+  min-height: 100vh;
+}
+
+a {
+  font-weight: 500;
+  color: var(--color-primary);
+  text-decoration: none;
+}
+
+a:hover {
+  color: var(--color-primary-dark);
+}
+
+button {
+  font-family: inherit;
+  cursor: pointer;
+}
+
+h1, h2, h3 {
+  line-height: 1.2;
+}
+
+/* স্ক্রলে এনিমেশন – সেকশন ভিউতে এলে */
+.animate-in {
+  opacity: 0;
+  transform: translateY(28px);
+  transition: opacity 0.7s cubic-bezier(0.22, 1, 0.36, 1), transform 0.7s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.animate-in.animate-in--visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* স্ট্যাগারড চাইল্ড – কার্ড/আইটেম একের পর এক */
+.animate-in--stagger > * {
+  opacity: 0;
+  transform: translateY(24px);
+  transition: opacity 0.5s cubic-bezier(0.22, 1, 0.36, 1), transform 0.5s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.animate-in--visible.animate-in--stagger > *:nth-child(1) { transition-delay: 0.05s; }
+.animate-in--visible.animate-in--stagger > *:nth-child(2) { transition-delay: 0.12s; }
+.animate-in--visible.animate-in--stagger > *:nth-child(3) { transition-delay: 0.19s; }
+.animate-in--visible.animate-in--stagger > *:nth-child(4) { transition-delay: 0.26s; }
+.animate-in--visible.animate-in--stagger > *:nth-child(5) { transition-delay: 0.33s; }
+.animate-in--visible.animate-in--stagger > *:nth-child(6) { transition-delay: 0.4s; }
+
+.animate-in.animate-in--visible.animate-in--stagger > * {
+  opacity: 1;
+  transform: translateY(0);
+}
